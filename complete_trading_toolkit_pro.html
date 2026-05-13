@@ -1,0 +1,1739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Professional Trading Toolkit - Complete Edition</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-dark: #0a0e14;
+  --bg-card: #151b24;
+  --accent-green: #00ff88;
+  --accent-red: #ff3366;
+  --accent-yellow: #ffd93d;
+  --accent-blue: #00d4ff;
+  --text-primary: #e8edf3;
+  --text-secondary: #8a95a5;
+  --border-color: #1f2937;
+}
+
+body {
+  background: var(--bg-dark);
+  color: var(--text-primary);
+  font-family: 'JetBrains Mono', monospace;
+  line-height: 1.6;
+  min-height: 100vh;
+  background-image: 
+    repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 255, 136, 0.03) 2px, rgba(0, 255, 136, 0.03) 4px);
+}
+
+.header {
+  background: var(--bg-card);
+  border-bottom: 2px solid var(--border-color);
+  padding: 1.5rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(10px);
+}
+
+.header-content {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  letter-spacing: 0.15em;
+  background: linear-gradient(135deg, var(--accent-green) 0%, var(--accent-yellow) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 1rem;
+}
+
+.subtitle {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.tab-nav {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding: 0.5rem 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-green) var(--bg-dark);
+}
+
+.tab-btn {
+  padding: 0.625rem 1.25rem;
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  position: relative;
+}
+
+.tab-btn::before {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent-green);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.tab-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--accent-green);
+}
+
+.tab-btn.active {
+  color: var(--accent-green);
+  border-color: var(--accent-green);
+}
+
+.tab-btn.active::before {
+  transform: scaleX(1);
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.tab-content {
+  display: none;
+  animation: fadeIn 0.3s ease;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.section-header {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.5rem;
+  letter-spacing: 0.2em;
+  color: var(--accent-green);
+  margin: 2rem 0 1rem 0;
+  padding-left: 1rem;
+  border-left: 3px solid var(--accent-green);
+}
+
+/* BUTTONS */
+.btn {
+  padding: 0.875rem 2rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border: 2px solid;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  margin-right: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  transition: left 0.3s ease;
+  z-index: -1;
+}
+
+.btn:hover::before {
+  left: 0;
+}
+
+.btn-primary {
+  color: var(--accent-green);
+  border-color: var(--accent-green);
+}
+
+.btn-primary::before {
+  background: var(--accent-green);
+}
+
+.btn-primary:hover {
+  color: var(--bg-dark);
+}
+
+.btn-secondary {
+  color: var(--accent-red);
+  border-color: var(--accent-red);
+}
+
+.btn-secondary::before {
+  background: var(--accent-red);
+}
+
+.btn-secondary:hover {
+  color: var(--bg-dark);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* BOXES */
+.warning-box {
+  background: linear-gradient(135deg, rgba(255, 51, 102, 0.15) 0%, rgba(255, 51, 102, 0.05) 100%);
+  border: 2px solid var(--accent-red);
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+  position: relative;
+}
+
+.warning-box::before {
+  content: '⚠';
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  font-size: 2rem;
+  opacity: 0.2;
+}
+
+.warning-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.25rem;
+  color: var(--accent-red);
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.15em;
+}
+
+.warning-text {
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.info-box {
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.15) 0%, rgba(0, 212, 255, 0.05) 100%);
+  border: 2px solid var(--accent-blue);
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+}
+
+.info-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.25rem;
+  color: var(--accent-blue);
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.15em;
+}
+
+.calc-section {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  border-radius: 4px;
+}
+
+.calc-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.25rem;
+  color: var(--accent-green);
+  margin-bottom: 1rem;
+  letter-spacing: 0.1em;
+}
+
+/* TABLE */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  background: var(--bg-card);
+  font-size: 0.85rem;
+  overflow-x: auto;
+  display: block;
+}
+
+.data-table thead,
+.data-table tbody {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+}
+
+.data-table th {
+  background: var(--bg-dark);
+  padding: 0.75rem;
+  text-align: left;
+  font-weight: 700;
+  color: var(--accent-green);
+  border: 1px solid var(--border-color);
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+}
+
+.data-table td {
+  padding: 0.75rem;
+  border: 1px solid var(--border-color);
+}
+
+.signal-cell {
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.calc-result {
+  background: var(--bg-dark);
+  border: 2px solid var(--accent-green);
+  padding: 1.5rem;
+  text-align: center;
+  margin-top: 1.5rem;
+}
+
+.calc-result-label {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.5rem;
+}
+
+.calc-result-value {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--accent-green);
+}
+
+.calc-result-sub {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-top: 0.5rem;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--accent-green);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.form-input {
+  width: 100%;
+  padding: 0.75rem;
+  background: var(--bg-dark);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.9rem;
+  transition: border-color 0.3s ease;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--accent-green);
+}
+
+.form-select {
+  width: 100%;
+  padding: 0.75rem;
+  background: var(--bg-dark);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+/* LOADING & MESSAGES */
+.loading-spinner {
+  display: inline-block;
+  animation: spin 1s linear infinite;
+}
+
+.error-message {
+  background: rgba(255, 51, 102, 0.1);
+  border: 1px solid var(--accent-red);
+  padding: 1rem;
+  border-radius: 4px;
+  color: var(--accent-red);
+  margin: 1rem 0;
+}
+
+.success-message {
+  background: rgba(0, 255, 136, 0.1);
+  border: 1px solid var(--accent-green);
+  padding: 1rem;
+  border-radius: 4px;
+  color: var(--accent-green);
+  margin: 1rem 0;
+}
+
+/* CHECKLIST */
+.checklist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+}
+
+.checklist-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  padding: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.checklist-item:hover {
+  border-color: var(--accent-green);
+  transform: translateY(-2px);
+}
+
+.checklist-item.checked {
+  border-color: var(--accent-green);
+  background: rgba(0, 255, 136, 0.05);
+}
+
+.checklist-checkbox {
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--border-color);
+  border-radius: 4px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.checklist-item.checked .checklist-checkbox {
+  background: var(--accent-green);
+  border-color: var(--accent-green);
+}
+
+.checklist-item.checked .checklist-checkbox::after {
+  content: '✓';
+  color: var(--bg-dark);
+  font-weight: bold;
+}
+
+.checklist-text {
+  flex: 1;
+  font-size: 0.85rem;
+}
+
+.progress-ring {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 80px;
+  height: 80px;
+  background: var(--bg-card);
+  border: 2px solid var(--accent-green);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  z-index: 50;
+  box-shadow: 0 4px 12px rgba(0, 255, 136, 0.3);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .header {
+    padding: 1rem;
+  }
+  
+  .container {
+    padding: 1rem;
+  }
+  
+  .data-table {
+    font-size: 0.75rem;
+  }
+  
+  .data-table th,
+  .data-table td {
+    padding: 0.5rem;
+  }
+  
+  .signal-cell {
+    font-size: 1.2rem;
+  }
+  
+  .checklist-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .progress-ring {
+    width: 60px;
+    height: 60px;
+    font-size: 1.2rem;
+    bottom: 1rem;
+    right: 1rem;
+  }
+}
+
+@media print {
+  body { background: white; color: black; }
+  .header, .tab-nav, .btn, .progress-ring { display: none; }
+  .tab-content { display: block !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-content">
+    <h1>⚡ PROFESSIONAL TRADING TOOLKIT</h1>
+    <p class="subtitle">Complete trading system with live market data, rules, strategies & analysis tools</p>
+    <div class="tab-nav">
+      <button class="tab-btn active" onclick="switchTab(0)">📊 Live Dashboard</button>
+      <button class="tab-btn" onclick="switchTab(1)">✓ Pre-Trade Checklist</button>
+      <button class="tab-btn" onclick="switchTab(2)">📉 Drawdown Protocol</button>
+      <button class="tab-btn" onclick="switchTab(3)">📈 Strategies</button>
+      <button class="tab-btn" onclick="switchTab(4)">📝 Trading Journal</button>
+      <button class="tab-btn" onclick="switchTab(5)">🎯 Calculators</button>
+      <button class="tab-btn" onclick="switchTab(6)">📚 Resources</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ==================== TAB 1: LIVE DASHBOARD ==================== -->
+  <div class="tab-content active">
+    <h2 class="section-header">Live Market Dashboard</h2>
+
+    <div class="warning-box">
+      <h3 class="warning-title">Real-Time Market Intelligence</h3>
+      <p class="warning-text">Auto-updates every 60 seconds. Multi-timeframe analysis across 6 key indicators. Green = Bullish | Yellow = Neutral | Red = Bearish</p>
+    </div>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; margin: 1.5rem 0; flex-wrap: wrap; gap: 1rem;">
+      <div>
+        <button class="btn btn-primary" onclick="refreshDashboard()" id="dashRefreshBtn">
+          <span id="dashRefreshText">🔄 Refresh Now</span>
+        </button>
+        <button class="btn btn-secondary" onclick="toggleDashboardAuto()" id="dashAutoBtn">
+          <span id="dashAutoText">⏸ Pause Auto</span>
+        </button>
+      </div>
+      <div style="font-size: 0.85rem;">
+        <span id="dashStatus" style="color: var(--text-secondary);">Initializing...</span><br>
+        <span id="dashLastUpdate" style="color: var(--text-secondary);"></span>
+      </div>
+    </div>
+
+    <div id="dashMessages"></div>
+
+    <div id="dashLoading" style="text-align: center; padding: 2rem; display: none;">
+      <div class="loading-spinner" style="font-size: 2rem; color: var(--accent-green);">⟳</div>
+      <p style="color: var(--text-secondary); margin-top: 1rem;">Loading market data...</p>
+    </div>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width: 160px;">INDICATOR</th>
+          <th style="width: 160px;">CURRENT</th>
+          <th>15m</th>
+          <th>1h</th>
+          <th>4h</th>
+          <th>1d</th>
+          <th>1w</th>
+          <th style="width: 80px;">OVERALL</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>BTC Price</strong></td>
+          <td id="dash-btc-val">--</td>
+          <td id="dash-btc-15m" class="signal-cell">-</td>
+          <td id="dash-btc-1h" class="signal-cell">-</td>
+          <td id="dash-btc-4h" class="signal-cell">-</td>
+          <td id="dash-btc-1d" class="signal-cell">-</td>
+          <td id="dash-btc-1w" class="signal-cell">-</td>
+          <td id="dash-btc-all" class="signal-cell">-</td>
+        </tr>
+        <tr>
+          <td><strong>ETH Price</strong></td>
+          <td id="dash-eth-val">--</td>
+          <td id="dash-eth-15m" class="signal-cell">-</td>
+          <td id="dash-eth-1h" class="signal-cell">-</td>
+          <td id="dash-eth-4h" class="signal-cell">-</td>
+          <td id="dash-eth-1d" class="signal-cell">-</td>
+          <td id="dash-eth-1w" class="signal-cell">-</td>
+          <td id="dash-eth-all" class="signal-cell">-</td>
+        </tr>
+        <tr>
+          <td><strong>BTC Dominance</strong></td>
+          <td id="dash-dom-val">--</td>
+          <td id="dash-dom-15m" class="signal-cell">-</td>
+          <td id="dash-dom-1h" class="signal-cell">-</td>
+          <td id="dash-dom-4h" class="signal-cell">-</td>
+          <td id="dash-dom-1d" class="signal-cell">-</td>
+          <td id="dash-dom-1w" class="signal-cell">-</td>
+          <td id="dash-dom-all" class="signal-cell">-</td>
+        </tr>
+        <tr>
+          <td><strong>Fear & Greed</strong></td>
+          <td id="dash-fgi-val">--</td>
+          <td id="dash-fgi-15m" class="signal-cell">-</td>
+          <td id="dash-fgi-1h" class="signal-cell">-</td>
+          <td id="dash-fgi-4h" class="signal-cell">-</td>
+          <td id="dash-fgi-1d" class="signal-cell">-</td>
+          <td id="dash-fgi-1w" class="signal-cell">-</td>
+          <td id="dash-fgi-all" class="signal-cell">-</td>
+        </tr>
+        <tr>
+          <td><strong>Market Cap</strong></td>
+          <td id="dash-cap-val">--</td>
+          <td id="dash-cap-15m" class="signal-cell">-</td>
+          <td id="dash-cap-1h" class="signal-cell">-</td>
+          <td id="dash-cap-4h" class="signal-cell">-</td>
+          <td id="dash-cap-1d" class="signal-cell">-</td>
+          <td id="dash-cap-1w" class="signal-cell">-</td>
+          <td id="dash-cap-all" class="signal-cell">-</td>
+        </tr>
+        <tr>
+          <td><strong>24h Volume</strong></td>
+          <td id="dash-vol-val">--</td>
+          <td id="dash-vol-15m" class="signal-cell">-</td>
+          <td id="dash-vol-1h" class="signal-cell">-</td>
+          <td id="dash-vol-4h" class="signal-cell">-</td>
+          <td id="dash-vol-1d" class="signal-cell">-</td>
+          <td id="dash-vol-1w" class="signal-cell">-</td>
+          <td id="dash-vol-all" class="signal-cell">-</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="calc-result">
+      <div class="calc-result-label">OVERALL MARKET ASSESSMENT</div>
+      <div class="calc-result-value" id="dashAssessment">LOADING...</div>
+      <div class="calc-result-sub" id="dashDetails">Analyzing market conditions...</div>
+    </div>
+
+    <div class="info-box">
+      <h3 class="info-title">📊 Signal Interpretation Guide</h3>
+      <p><strong style="color: var(--accent-green);">● BULLISH:</strong> Uptrend confirmed | BTC.D falling = Alt season | Fear <30 = Buy opportunity | Rising volume = Strong conviction</p>
+      <p><strong style="color: var(--accent-yellow);">● NEUTRAL:</strong> Mixed signals | Choppy/ranging market | Reduce position sizes | Wait for clarity before entering</p>
+      <p><strong style="color: var(--accent-red);">● BEARISH:</strong> Downtrend confirmed | BTC.D rising = Flight to safety | Greed >70 = Distribution | Falling volume = Weak rally</p>
+      <p style="margin-top: 1rem;"><strong>💡 BEST SETUPS:</strong> When 5+ indicators align in same direction across multiple timeframes = High probability trade</p>
+    </div>
+
+    <div class="calc-section">
+      <h3 class="calc-title">Additional Macro Resources</h3>
+      <p><strong>Funding Rates:</strong> <a href="https://www.coinglass.com/pro/futures/FundingRate" target="_blank" style="color: var(--accent-blue);">Coinglass</a> - Track overleveraged positions</p>
+      <p><strong>ETF Flows:</strong> <a href="https://www.theblock.co/data/crypto-markets/spot-bitcoin-etf" target="_blank" style="color: var(--accent-blue);">The Block</a> - Institutional buying/selling</p>
+      <p><strong>Exchange Flows:</strong> <a href="https://cryptoquant.com/" target="_blank" style="color: var(--accent-blue);">CryptoQuant</a> - Outflow = Accumulation</p>
+      <p><strong>On-chain Analytics:</strong> <a href="https://studio.glassnode.com/" target="_blank" style="color: var(--accent-blue);">Glassnode</a> - Network health metrics</p>
+      <p><strong>MVRV Ratio:</strong> <a href="https://charts.woobull.com/bitcoin-mvrv-ratio/" target="_blank" style="color: var(--accent-blue);">Woobull</a> - >3.5 Overvalued | <1 Undervalued</p>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 2: PRE-TRADE CHECKLIST ==================== -->
+  <div class="tab-content">
+    <h2 class="section-header">Pre-Trade Checklist</h2>
+
+    <div class="warning-box">
+      <h3 class="warning-title">ALL 20 Items Must Be YES</h3>
+      <p class="warning-text">If NO to ANY item → DO NOT ENTER TRADE. One violation can wipe out months of gains. This is your first line of defense.</p>
+    </div>
+
+    <div class="checklist-grid" id="checklistGrid">
+      <!-- Items populated by JavaScript -->
+    </div>
+
+    <div class="calc-result" style="margin-top: 2rem;">
+      <div class="calc-result-label">Checklist Completion</div>
+      <div class="calc-result-value" id="checklistProgress">0%</div>
+      <div class="calc-result-sub" id="checklistStatus">Check all items before trading</div>
+    </div>
+
+    <div style="margin-top: 1.5rem;">
+      <button class="btn btn-secondary" onclick="resetChecklist()">Reset All</button>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 3: DRAWDOWN PROTOCOL ==================== -->
+  <div class="tab-content">
+    <h2 class="section-header">Drawdown Protocol</h2>
+
+    <div class="warning-box">
+      <h3 class="warning-title">Mandatory Circuit Breakers</h3>
+      <p class="warning-text">These are NOT suggestions. 5% = Warning | 10% = Reduce size | 15% = Stop trading | 20% = Full stop, review everything</p>
+    </div>
+
+    <div class="calc-section">
+      <div class="form-group">
+        <label class="form-label">Peak Account Balance ($)</label>
+        <input type="number" class="form-input" id="peakBalance" value="10000" onchange="calcDrawdown()">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Current Account Balance ($)</label>
+        <input type="number" class="form-input" id="currentBalance" value="10000" onchange="calcDrawdown()">
+      </div>
+    </div>
+
+    <div class="calc-result">
+      <div class="calc-result-label">Current Drawdown</div>
+      <div class="calc-result-value" id="drawdownPercent">0%</div>
+      <div class="calc-result-sub" id="drawdownAmount">$0 down from peak</div>
+    </div>
+
+    <div id="drawdownAlert" style="margin-top: 1.5rem;"></div>
+
+    <div class="info-box" style="margin-top: 1.5rem;">
+      <h3 class="info-title">Drawdown Protocol Actions</h3>
+      <p><strong>5% Drawdown:</strong> ⚠️ Warning - Review last 10 trades, identify mistakes, reduce position size by 25%</p>
+      <p><strong>10% Drawdown:</strong> 🛑 Reduce position size by 50%, no new strategies, stick to A+ setups only</p>
+      <p><strong>15% Drawdown:</strong> ❌ Stop trading for 48 hours, mandatory trading review, fix what's broken</p>
+      <p><strong>20% Drawdown:</strong> 🚨 FULL STOP. Take 1-2 weeks off. Complete system audit. Do NOT trade until fixed.</p>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 4: TRADING STRATEGIES ==================== -->
+  <div class="tab-content">
+    <h2 class="section-header">Core Trading Strategies</h2>
+
+    <div class="warning-box">
+      <h3 class="warning-title">Pattern Recognition Master Rule</h3>
+      <p class="warning-text">Patterns are NOT buy/sell signals alone. They show probability shifts. ALWAYS combine with: trend direction, volume confirmation, key levels, risk management.</p>
+    </div>
+
+    <div class="info-box">
+      <h3 class="info-title">6 Critical Pattern Trading Rules</h3>
+      <p><strong>1. Context is King:</strong> Bullish patterns at resistance fail. Trade WITH the higher timeframe trend.</p>
+      <p><strong>2. Volume Confirms:</strong> Breakouts need 1.5-2x average volume minimum. No volume = Failed pattern.</p>
+      <p><strong>3. Timeframe Matters:</strong> Daily patterns > 4H > 1H in reliability. Don't trade 15min if daily says opposite.</p>
+      <p><strong>4. Wait for Confirmation:</strong> Don't trade the formation, trade the breakout. Patience prevents false entries.</p>
+      <p><strong>5. Combine Multiple Factors:</strong> Pattern + RSI divergence + Volume + S/R = High probability setup.</p>
+      <p><strong>6. Expect Failures:</strong> 30-40% fail even with good setup. ALWAYS use stops. Never move stops against you.</p>
+    </div>
+
+    <div class="calc-section">
+      <h3 class="calc-title">1. Trend Following Strategy</h3>
+      <p><strong>When:</strong> Clear trending markets (higher highs/lows or lower highs/lows)</p>
+      <p><strong>Setup:</strong> Daily trend up → Wait for 4H pullback to 20/50 EMA → Enter on 1H reversal</p>
+      <p><strong>Entry:</strong> Pullback completes, price bounces off EMA, MACD turns bullish, volume increases</p>
+      <p><strong>Stop:</strong> Below pullback low (uptrend) or above pullback high (downtrend)</p>
+      <p><strong>Target:</strong> Previous swing high/low, then trail stop</p>
+      <p><strong>R:R:</strong> 2:1 to 5:1 common</p>
+    </div>
+
+    <div class="calc-section">
+      <h3 class="calc-title">2. Breakout Strategy</h3>
+      <p><strong>When:</strong> Consolidation ranges, triangles, flags after strong moves</p>
+      <p><strong>Setup:</strong> Price consolidating in tight range → Volume drying up → Breakout with volume spike</p>
+      <p><strong>Entry:</strong> Break above resistance (long) or below support (short) with 2x average volume</p>
+      <p><strong>Stop:</strong> Below breakout candle low or back inside range</p>
+      <p><strong>Target:</strong> Measured move (range height projected from breakout)</p>
+      <p><strong>R:R:</strong> 3:1+ possible</p>
+    </div>
+
+    <div class="calc-section">
+      <h3 class="calc-title">3. Mean Reversion Strategy</h3>
+      <p><strong>When:</strong> Ranging/sideways markets with clear support/resistance</p>
+      <p><strong>Setup:</strong> Price extended from 20 EMA → RSI extreme (>70 or <30) → Approaching key level</p>
+      <p><strong>Entry:</strong> Price touches S/R + RSI divergence + reversal candle</p>
+      <p><strong>Stop:</strong> Tight, just beyond S/R level (5-10%)</p>
+      <p><strong>Target:</strong> Middle of range or opposite S/R</p>
+      <p><strong>R:R:</strong> 1.5:1 to 2:1</p>
+    </div>
+
+    <div class="calc-section">
+      <h3 class="calc-title">4. Momentum/Impulse Strategy</h3>
+      <p><strong>When:</strong> Strong directional moves, often after breakouts or news</p>
+      <p><strong>Setup:</strong> Series of strong candles → Brief consolidation → Continuation expected</p>
+      <p><strong>Entry:</strong> First pullback in strong trend, flag break, or bounce off rising 20 EMA</p>
+      <p><strong>Stop:</strong> Below consolidation or 20 EMA</p>
+      <p><strong>Target:</strong> Fibonacci extensions (1.272, 1.618) or when momentum fades</p>
+      <p><strong>R:R:</strong> Ride the wave until exhaustion</p>
+    </div>
+
+    <div class="info-box">
+      <h3 class="info-title">High-Probability Setup Checklist (Score 5/8 minimum)</h3>
+      <p>□ <strong>Trend Alignment:</strong> Pattern matches Daily + 4H trend</p>
+      <p>□ <strong>Volume Confirmation:</strong> Breakout volume ≥ 1.5x average</p>
+      <p>□ <strong>Key Level:</strong> Pattern at major S/R or Fib level</p>
+      <p>□ <strong>Indicator Confluence:</strong> RSI divergence OR MACD crossover</p>
+      <p>□ <strong>Clean Pattern:</strong> Clearly formed, not ambiguous</p>
+      <p>□ <strong>Time Validity:</strong> Completed in expected timeframe</p>
+      <p>□ <strong>Market Conditions:</strong> Good liquidity, normal volatility</p>
+      <p>□ <strong>Risk-Reward:</strong> Minimum 2:1 R:R with logical stop</p>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 5: TRADING JOURNAL ==================== -->
+  <div class="tab-content">
+    <h2 class="section-header">Trading Journal</h2>
+
+    <div class="info-box">
+      <h3 class="info-title">Why Journal?</h3>
+      <p>95% of profitable traders journal every trade. It's how you identify edge, spot mistakes, and improve systematically.</p>
+    </div>
+
+    <div class="calc-section">
+      <h3 class="calc-title">Log New Trade</h3>
+      
+      <div class="form-group">
+        <label class="form-label">Date & Time</label>
+        <input type="datetime-local" class="form-input" id="journalDate">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Pair</label>
+        <input type="text" class="form-input" id="journalPair" placeholder="BTC/USDT">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Direction</label>
+        <select class="form-select" id="journalDirection">
+          <option>Long</option>
+          <option>Short</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Entry Price</label>
+        <input type="number" step="0.01" class="form-input" id="journalEntry" placeholder="42500">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Exit Price</label>
+        <input type="number" step="0.01" class="form-input" id="journalExit" placeholder="43500">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Position Size ($)</label>
+        <input type="number" class="form-input" id="journalSize" placeholder="1000">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Strategy Used</label>
+        <select class="form-select" id="journalStrategy">
+          <option>Trend Following</option>
+          <option>Breakout</option>
+          <option>Mean Reversion</option>
+          <option>Momentum</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Setup Quality (1-10)</label>
+        <input type="number" min="1" max="10" class="form-input" id="journalQuality" placeholder="8">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Notes (What worked? What didn't?)</label>
+        <textarea class="form-input" id="journalNotes" rows="4" placeholder="Pattern formed cleanly, volume confirmed breakout, entered too early..."></textarea>
+      </div>
+
+      <button class="btn btn-primary" onclick="saveJournalEntry()">Save Trade</button>
+    </div>
+
+    <div class="calc-result" style="margin-top: 2rem;">
+      <div class="calc-result-label">Trade P/L</div>
+      <div class="calc-result-value" id="journalPL">$0</div>
+      <div class="calc-result-sub" id="journalPLPercent">0% return</div>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 6: CALCULATORS ==================== -->
+  <div class="tab-content">
+    <h2 class="section-header">Trading Calculators</h2>
+
+    <div class="calc-section">
+      <h3 class="calc-title">Position Size Calculator</h3>
+      
+      <div class="form-group">
+        <label class="form-label">Account Balance ($)</label>
+        <input type="number" class="form-input" id="calcBalance" value="10000" onchange="calcPosition()">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Risk Per Trade (%)</label>
+        <input type="number" step="0.1" class="form-input" id="calcRisk" value="1" onchange="calcPosition()">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Entry Price</label>
+        <input type="number" step="0.01" class="form-input" id="calcEntry" value="40000" onchange="calcPosition()">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Stop Loss Price</label>
+        <input type="number" step="0.01" class="form-input" id="calcStop" value="39000" onchange="calcPosition()">
+      </div>
+
+      <div class="calc-result">
+        <div class="calc-result-label">Position Size</div>
+        <div class="calc-result-value" id="positionSize">$0</div>
+        <div class="calc-result-sub" id="positionUnits">0 units</div>
+      </div>
+    </div>
+
+    <div class="calc-section">
+      <h3 class="calc-title">Risk-Reward Calculator</h3>
+      
+      <div class="form-group">
+        <label class="form-label">Entry Price</label>
+        <input type="number" step="0.01" class="form-input" id="rrEntry" value="40000" onchange="calcRR()">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Stop Loss</label>
+        <input type="number" step="0.01" class="form-input" id="rrStop" value="39000" onchange="calcRR()">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Take Profit</label>
+        <input type="number" step="0.01" class="form-input" id="rrTarget" value="42000" onchange="calcRR()">
+      </div>
+
+      <div class="calc-result">
+        <div class="calc-result-label">Risk-Reward Ratio</div>
+        <div class="calc-result-value" id="rrRatio">0:0</div>
+        <div class="calc-result-sub" id="rrAdvice">Enter values to calculate</div>
+      </div>
+    </div>
+
+    <div class="calc-section">
+      <h3 class="calc-title">Expectancy Calculator</h3>
+      
+      <div class="form-group">
+        <label class="form-label">Win Rate (%)</label>
+        <input type="number" step="0.1" class="form-input" id="expWinRate" value="55" onchange="calcExpectancy()">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Average Win ($)</label>
+        <input type="number" class="form-input" id="expAvgWin" value="200" onchange="calcExpectancy()">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Average Loss ($)</label>
+        <input type="number" class="form-input" id="expAvgLoss" value="100" onchange="calcExpectancy()">
+      </div>
+
+      <div class="calc-result">
+        <div class="calc-result-label">Expectancy Per Trade</div>
+        <div class="calc-result-value" id="expectancy">$0</div>
+        <div class="calc-result-sub" id="expectancyAdvice">Positive = Profitable edge</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 7: RESOURCES ==================== -->
+  <div class="tab-content">
+    <h2 class="section-header">Trading Resources</h2>
+
+    <div class="calc-section">
+      <h3 class="calc-title">Essential Reading</h3>
+      <p><strong>Technical Analysis:</strong></p>
+      <p>• "Technical Analysis of Financial Markets" - John Murphy</p>
+      <p>• "Japanese Candlestick Charting" - Steve Nison</p>
+      <p>• "Encyclopedia of Chart Patterns" - Thomas Bulkowski</p>
+      <p style="margin-top: 1rem;"><strong>Trading Psychology:</strong></p>
+      <p>• "Trading in the Zone" - Mark Douglas</p>
+      <p>• "The Daily Trading Coach" - Brett Steenbarger</p>
+      <p>• "Market Wizards" - Jack Schwager</p>
+      <p style="margin-top: 1rem;"><strong>Risk Management:</strong></p>
+      <p>• "Trade Your Way to Financial Freedom" - Van Tharp</p>
+      <p>• "The New Trading for a Living" - Alexander Elder</p>
+    </div>
+
+    <div class="calc-section">
+      <h3 class="calc-title">Data & Analytics</h3>
+      <p><strong>Charts:</strong> <a href="https://www.tradingview.com/" target="_blank" style="color: var(--accent-blue);">TradingView</a> - Best charting platform</p>
+      <p><strong>On-chain:</strong> <a href="https://studio.glassnode.com/" target="_blank" style="color: var(--accent-blue);">Glassnode</a> - Network metrics</p>
+      <p><strong>Exchange Data:</strong> <a href="https://cryptoquant.com/" target="_blank" style="color: var(--accent-blue);">CryptoQuant</a> - Flow analysis</p>
+      <p><strong>Derivatives:</strong> <a href="https://www.coinglass.com/" target="_blank" style="color: var(--accent-blue);">Coinglass</a> - Funding, OI, liquidations</p>
+      <p><strong>Market Cap:</strong> <a href="https://www.coingecko.com/" target="_blank" style="color: var(--accent-blue);">CoinGecko</a> - Comprehensive data</p>
+    </div>
+
+    <div class="calc-section">
+      <h3 class="calc-title">Communities</h3>
+      <p><strong>Reddit:</strong> r/CryptoCurrency, r/BitcoinMarkets - Market discussion</p>
+      <p><strong>Twitter/X:</strong> Follow on-chain analysts, not influencers</p>
+      <p><strong>Discord:</strong> Join quality trading communities (avoid pump groups)</p>
+    </div>
+
+    <div class="warning-box">
+      <h3 class="warning-title">Avoid These Traps</h3>
+      <p class="warning-text">
+        ❌ Paid signal groups (90% scams)<br>
+        ❌ "Gurus" selling courses (learn for free first)<br>
+        ❌ Pump & dump groups (you'll be the exit liquidity)<br>
+        ❌ Leverage above 5x (recipe for liquidation)<br>
+        ❌ Trading without a plan (gambling, not trading)
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<!-- Progress Ring (shown only on checklist tab) -->
+<div class="progress-ring" id="progressRing" style="display: none;">
+  <span id="progressPercent">0%</span>
+</div>
+
+<script>
+// ==================== GLOBAL STATE ====================
+const state = {
+  currentTab: 0,
+  dashboard: {
+    auto: true,
+    interval: null,
+    fetching: false,
+    lastUpdate: null,
+    failCount: 0
+  },
+  checklist: {
+    items: [
+      'Written trade plan with entry, stop, targets documented',
+      'Position sized correctly - risking only 1-2% of account',
+      'Stop loss set in the platform (no mental stops)',
+      'Risk-reward ratio minimum 2:1 calculated and confirmed',
+      'Total portfolio risk under 6% (all open positions)',
+      'Higher timeframe trend aligned (Daily/4H checked)',
+      'No major economic events in next 2 hours',
+      'Clear mind - not emotional, tired, or revenge trading',
+      'Not chasing FOMO - this is a planned setup',
+      'Chart screenshot saved for later review',
+      'Entry criteria met (not entering early)',
+      'Volume confirms the move (1.5x average minimum)',
+      'Pattern is clean and textbook (not forcing it)',
+      'Away from major resistance/support that could reverse',
+      'Market conditions normal (not extreme volatility)',
+      'Have time to monitor trade (not entering before sleep)',
+      'Position fits portfolio allocation rules',
+      'Checked correlation with other open positions',
+      'Backup plan if trade goes wrong',
+      'Journal entry ready to log trade details'
+    ],
+    checked: []
+  }
+};
+
+// ==================== TAB SWITCHING ====================
+function switchTab(index) {
+  const tabs = document.querySelectorAll('.tab-btn');
+  const contents = document.querySelectorAll('.tab-content');
+  
+  tabs.forEach((tab, i) => {
+    if (i === index) {
+      tab.classList.add('active');
+      contents[i].classList.add('active');
+    } else {
+      tab.classList.remove('active');
+      contents[i].classList.remove('active');
+    }
+  });
+
+  state.currentTab = index;
+
+  // Show progress ring only on checklist tab
+  document.getElementById('progressRing').style.display = index === 1 ? 'flex' : 'none';
+
+  // Load tab-specific data
+  if (index === 0) {
+    if (!state.dashboard.lastUpdate) {
+      refreshDashboard();
+    }
+    if (state.dashboard.auto && !state.dashboard.interval) {
+      startDashboardAuto();
+    }
+  } else {
+    stopDashboardAuto();
+  }
+
+  if (index === 1) {
+    renderChecklist();
+    updateChecklistProgress();
+  }
+
+  if (index === 2) {
+    calcDrawdown();
+  }
+}
+
+// ==================== DASHBOARD FUNCTIONS ====================
+const DASH_CONFIG = {
+  AUTO_INTERVAL: 60000,
+  TIMEOUT: 15000,
+  USE_CORS_PROXY: false
+};
+
+async function fetchWithTimeout(url, timeout = DASH_CONFIG.TIMEOUT) {
+  const controller = new AbortController();
+  const id = setTimeout(() => controller.abort(), timeout);
+  
+  try {
+    const finalUrl = DASH_CONFIG.USE_CORS_PROXY ? 
+      `https://corsproxy.io/?${encodeURIComponent(url)}` : url;
+    const response = await fetch(finalUrl, { signal: controller.signal });
+    clearTimeout(id);
+    
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    return await response.json();
+  } catch (error) {
+    clearTimeout(id);
+    throw error;
+  }
+}
+
+function showDashMessage(msg, type = 'error') {
+  const area = document.getElementById('dashMessages');
+  const div = document.createElement('div');
+  div.className = type === 'error' ? 'error-message' : 'success-message';
+  div.textContent = msg;
+  area.appendChild(div);
+  setTimeout(() => div.remove(), 5000);
+}
+
+function clearDashMessages() {
+  document.getElementById('dashMessages').innerHTML = '';
+}
+
+function fmt(n) {
+  if (n >= 1e12) return (n/1e12).toFixed(2) + 'T';
+  if (n >= 1e9) return (n/1e9).toFixed(2) + 'B';
+  if (n >= 1e6) return (n/1e6).toFixed(2) + 'M';
+  if (n >= 1e3) return n.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return n.toFixed(2);
+}
+
+async function fetchAllDashboardData() {
+  const results = {};
+  
+  try {
+    results.btc = await fetchWithTimeout(
+      'https://api.coingecko.com/api/v3/coins/bitcoin/market_chart?vs_currency=usd&days=30&interval=hourly'
+    );
+  } catch (e) { console.warn('BTC fetch failed:', e); }
+  
+  try {
+    results.eth = await fetchWithTimeout(
+      'https://api.coingecko.com/api/v3/coins/ethereum/market_chart?vs_currency=usd&days=30&interval=hourly'
+    );
+  } catch (e) { console.warn('ETH fetch failed:', e); }
+  
+  try {
+    results.fgi = await fetchWithTimeout('https://api.alternative.me/fng/?limit=30');
+  } catch (e) { console.warn('F&G fetch failed:', e); }
+  
+  try {
+    results.global = await fetchWithTimeout('https://api.coingecko.com/api/v3/global');
+  } catch (e) { console.warn('Global fetch failed:', e); }
+  
+  try {
+    results.simple = await fetchWithTimeout(
+      'https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd&include_24hr_change=true'
+    );
+  } catch (e) { console.warn('Simple fetch failed:', e); }
+  
+  const successCount = Object.values(results).filter(x => x).length;
+  if (successCount < 2) {
+    throw new Error('Too many API failures. Please try again.');
+  }
+  
+  return results;
+}
+
+function calcDashSignals(prices) {
+  if (!prices || prices.length < 500) {
+    return {
+      '15m': 'neutral', '1h': 'neutral', '4h': 'neutral',
+      '1d': 'neutral', '1w': 'neutral', 'all': 'neutral'
+    };
+  }
+  
+  const current = prices[prices.length - 1][1];
+  const periods = [4, 24, 96, 168, 504];
+  const tfs = ['15m', '1h', '4h', '1d', '1w'];
+  const thresholds = [0.5, 1, 2, 3, 3];
+  const sigs = {};
+  
+  let bullScore = 0, bearScore = 0;
+  const weights = [0.5, 1, 1.5, 2, 2.5];
+  
+  periods.forEach((p, i) => {
+    if (prices.length > p) {
+      const past = prices[prices.length - 1 - p][1];
+      const change = ((current - past) / past) * 100;
+      const thresh = thresholds[i];
+      
+      if (change > thresh) {
+        sigs[tfs[i]] = 'bullish';
+        bullScore += weights[i];
+      } else if (change < -thresh) {
+        sigs[tfs[i]] = 'bearish';
+        bearScore += weights[i];
+      } else {
+        sigs[tfs[i]] = 'neutral';
+      }
+    } else {
+      sigs[tfs[i]] = 'neutral';
+    }
+  });
+  
+  sigs.all = bullScore > bearScore * 1.3 ? 'bullish' :
+             bearScore > bullScore * 1.3 ? 'bearish' : 'neutral';
+  
+  return sigs;
+}
+
+function updateDashCells(prefix, signals, value = null) {
+  if (value) {
+    const el = document.getElementById('dash-' + prefix + '-val');
+    if (el) el.textContent = value;
+  }
+  
+  const tfs = ['15m', '1h', '4h', '1d', '1w', 'all'];
+  const colors = {
+    bullish: 'var(--accent-green)',
+    bearish: 'var(--accent-red)',
+    neutral: 'var(--accent-yellow)'
+  };
+  
+  tfs.forEach(tf => {
+    const cell = document.getElementById(`dash-${prefix}-${tf}`);
+    if (cell && signals[tf]) {
+      cell.textContent = '●';
+      cell.style.color = colors[signals[tf]];
+      cell.style.fontWeight = signals[tf] === 'neutral' ? '400' : '700';
+    }
+  });
+}
+
+function processDashboardData(data) {
+  const allSignals = [];
+  
+  // BTC
+  if (data.btc && data.simple?.bitcoin) {
+    const prices = data.btc.prices;
+    const current = prices[prices.length - 1][1];
+    const change = data.simple.bitcoin.usd_24h_change || 0;
+    
+    const value = '$' + fmt(current) + ' (' + (change >= 0 ? '+' : '') + change.toFixed(2) + '%)';
+    const sigs = calcDashSignals(prices);
+    updateDashCells('btc', sigs, value);
+    allSignals.push(sigs);
+  }
+  
+  // ETH
+  if (data.eth && data.simple?.ethereum) {
+    const prices = data.eth.prices;
+    const current = prices[prices.length - 1][1];
+    const change = data.simple.ethereum.usd_24h_change || 0;
+    
+    const value = '$' + fmt(current) + ' (' + (change >= 0 ? '+' : '') + change.toFixed(2) + '%)';
+    const sigs = calcDashSignals(prices);
+    updateDashCells('eth', sigs, value);
+    allSignals.push(sigs);
+  }
+  
+  // Dominance
+  if (data.global) {
+    const dom = data.global.data.market_cap_percentage.btc;
+    const value = dom.toFixed(2) + '%';
+    const sigs = {
+      '15m': dom < 50 ? 'bullish' : dom > 55 ? 'bearish' : 'neutral',
+      '1h': dom < 50 ? 'bullish' : dom > 55 ? 'bearish' : 'neutral',
+      '4h': dom < 50 ? 'bullish' : dom > 55 ? 'bearish' : 'neutral',
+      '1d': dom < 50 ? 'bullish' : dom > 55 ? 'bearish' : 'neutral',
+      '1w': dom < 50 ? 'bullish' : dom > 55 ? 'bearish' : 'neutral',
+      'all': dom < 48 ? 'bullish' : dom > 57 ? 'bearish' : 'neutral'
+    };
+    updateDashCells('dom', sigs, value);
+    allSignals.push(sigs);
+  }
+  
+  // Fear & Greed
+  if (data.fgi) {
+    const fgi = parseInt(data.fgi.data[0].value);
+    const cls = data.fgi.data[0].value_classification;
+    const value = fgi + ' - ' + cls;
+    const sigs = {
+      '15m': fgi < 30 ? 'bullish' : fgi > 70 ? 'bearish' : 'neutral',
+      '1h': fgi < 30 ? 'bullish' : fgi > 70 ? 'bearish' : 'neutral',
+      '4h': fgi < 30 ? 'bullish' : fgi > 70 ? 'bearish' : 'neutral',
+      '1d': fgi < 25 ? 'bullish' : fgi > 75 ? 'bearish' : 'neutral',
+      '1w': fgi < 25 ? 'bullish' : fgi > 75 ? 'bearish' : 'neutral',
+      'all': fgi < 30 ? 'bullish' : fgi > 70 ? 'bearish' : 'neutral'
+    };
+    updateDashCells('fgi', sigs, value);
+    allSignals.push(sigs);
+  }
+  
+  // Market Cap
+  if (data.global) {
+    const cap = data.global.data.total_market_cap.usd;
+    const change = data.global.data.market_cap_change_percentage_24h_usd || 0;
+    const value = '$' + fmt(cap) + ' (' + (change >= 0 ? '+' : '') + change.toFixed(2) + '%)';
+    const sigs = {
+      '15m': change > 1 ? 'bullish' : change < -1 ? 'bearish' : 'neutral',
+      '1h': change > 1 ? 'bullish' : change < -1 ? 'bearish' : 'neutral',
+      '4h': change > 1 ? 'bullish' : change < -1 ? 'bearish' : 'neutral',
+      '1d': change > 2 ? 'bullish' : change < -2 ? 'bearish' : 'neutral',
+      '1w': change > 2 ? 'bullish' : change < -2 ? 'bearish' : 'neutral',
+      'all': change > 1.5 ? 'bullish' : change < -1.5 ? 'bearish' : 'neutral'
+    };
+    updateDashCells('cap', sigs, value);
+    allSignals.push(sigs);
+  }
+  
+  // Volume
+  if (data.global) {
+    const vol = data.global.data.total_volume.usd;
+    const value = '$' + fmt(vol);
+    const avgVol = 80000000000;
+    const ratio = vol / avgVol;
+    const sigs = {
+      '15m': ratio > 1.2 ? 'bullish' : ratio < 0.8 ? 'bearish' : 'neutral',
+      '1h': ratio > 1.2 ? 'bullish' : ratio < 0.8 ? 'bearish' : 'neutral',
+      '4h': ratio > 1.2 ? 'bullish' : ratio < 0.8 ? 'bearish' : 'neutral',
+      '1d': ratio > 1.3 ? 'bullish' : ratio < 0.7 ? 'bearish' : 'neutral',
+      '1w': ratio > 1.3 ? 'bullish' : ratio < 0.7 ? 'bearish' : 'neutral',
+      'all': ratio > 1.2 ? 'bullish' : ratio < 0.8 ? 'bearish' : 'neutral'
+    };
+    updateDashCells('vol', sigs, value);
+    allSignals.push(sigs);
+  }
+  
+  // Overall assessment
+  if (allSignals.length > 0) {
+    let bull = 0, bear = 0, neut = 0;
+    allSignals.forEach(s => {
+      if (s.all === 'bullish') bull++;
+      else if (s.all === 'bearish') bear++;
+      else neut++;
+    });
+    
+    const total = allSignals.length;
+    const bullPct = Math.round((bull/total)*100);
+    
+    let assess, detail, color;
+    
+    if (bull >= total * 0.6) {
+      assess = 'STRONGLY BULLISH';
+      detail = `${bull}/${total} bullish (${bullPct}%) - Strong Risk On`;
+      color = 'var(--accent-green)';
+    } else if (bull > bear + 1) {
+      assess = 'BULLISH';
+      detail = `${bull}/${total} bullish - Moderate Risk On`;
+      color = 'var(--accent-green)';
+    } else if (bear >= total * 0.6) {
+      assess = 'STRONGLY BEARISH';
+      detail = `${bear}/${total} bearish - Strong Risk Off`;
+      color = 'var(--accent-red)';
+    } else if (bear > bull + 1) {
+      assess = 'BEARISH';
+      detail = `${bear}/${total} bearish - Moderate Risk Off`;
+      color = 'var(--accent-red)';
+    } else {
+      assess = 'NEUTRAL';
+      detail = `Mixed: ${bull} bullish, ${bear} bearish, ${neut} neutral`;
+      color = 'var(--accent-yellow)';
+    }
+    
+    document.getElementById('dashAssessment').textContent = assess;
+    document.getElementById('dashAssessment').style.color = color;
+    document.getElementById('dashDetails').textContent = detail;
+  }
+}
+
+async function refreshDashboard() {
+  if (state.dashboard.fetching) return;
+  
+  const btn = document.getElementById('dashRefreshBtn');
+  const txt = document.getElementById('dashRefreshText');
+  const loading = document.getElementById('dashLoading');
+  
+  state.dashboard.fetching = true;
+  btn.disabled = true;
+  txt.textContent = '⏳ Loading...';
+  loading.style.display = 'block';
+  clearDashMessages();
+  
+  try {
+    const data = await fetchAllDashboardData();
+    processDashboardData(data);
+    
+    state.dashboard.lastUpdate = new Date();
+    state.dashboard.failCount = 0;
+    
+    document.getElementById('dashLastUpdate').textContent = 
+      'Last update: ' + state.dashboard.lastUpdate.toLocaleTimeString();
+    document.getElementById('dashStatus').textContent = 'Status: Data current';
+    
+    showDashMessage('✓ Market data updated successfully', 'success');
+    
+  } catch (error) {
+    console.error('Dashboard error:', error);
+    state.dashboard.failCount++;
+    document.getElementById('dashStatus').textContent = 'Status: Error fetching data';
+    showDashMessage('⚠️ ' + error.message);
+    
+    if (state.dashboard.failCount < 3) {
+      setTimeout(() => refreshDashboard(), 30000);
+    }
+    
+  } finally {
+    state.dashboard.fetching = false;
+    btn.disabled = false;
+    txt.textContent = '🔄 Refresh Now';
+    loading.style.display = 'none';
+  }
+}
+
+function toggleDashboardAuto() {
+  state.dashboard.auto = !state.dashboard.auto;
+  const btn = document.getElementById('dashAutoBtn');
+  const txt = document.getElementById('dashAutoText');
+  
+  if (state.dashboard.auto) {
+    txt.textContent = '⏸ Pause Auto';
+    startDashboardAuto();
+  } else {
+    txt.textContent = '▶ Resume Auto';
+    stopDashboardAuto();
+  }
+}
+
+function startDashboardAuto() {
+  if (state.dashboard.interval) clearInterval(state.dashboard.interval);
+  state.dashboard.interval = setInterval(() => {
+    if (state.dashboard.auto && !state.dashboard.fetching && state.currentTab === 0) {
+      refreshDashboard();
+    }
+  }, DASH_CONFIG.AUTO_INTERVAL);
+}
+
+function stopDashboardAuto() {
+  if (state.dashboard.interval) {
+    clearInterval(state.dashboard.interval);
+    state.dashboard.interval = null;
+  }
+}
+
+// ==================== CHECKLIST FUNCTIONS ====================
+function renderChecklist() {
+  const grid = document.getElementById('checklistGrid');
+  grid.innerHTML = '';
+  
+  state.checklist.items.forEach((item, index) => {
+    const div = document.createElement('div');
+    div.className = 'checklist-item' + (state.checklist.checked.includes(index) ? ' checked' : '');
+    div.onclick = () => toggleChecklistItem(index);
+    
+    div.innerHTML = `
+      <div class="checklist-checkbox"></div>
+      <div class="checklist-text">${index + 1}. ${item}</div>
+    `;
+    
+    grid.appendChild(div);
+  });
+}
+
+function toggleChecklistItem(index) {
+  const idx = state.checklist.checked.indexOf(index);
+  if (idx > -1) {
+    state.checklist.checked.splice(idx, 1);
+  } else {
+    state.checklist.checked.push(index);
+  }
+  
+  renderChecklist();
+  updateChecklistProgress();
+  saveChecklistState();
+}
+
+function updateChecklistProgress() {
+  const total = state.checklist.items.length;
+  const checked = state.checklist.checked.length;
+  const percent = Math.round((checked / total) * 100);
+  
+  document.getElementById('checklistProgress').textContent = percent + '%';
+  document.getElementById('progressPercent').textContent = percent + '%';
+  
+  if (percent === 100) {
+    document.getElementById('checklistStatus').textContent = '✓ All checks passed - READY TO TRADE';
+    document.getElementById('checklistStatus').style.color = 'var(--accent-green)';
+  } else {
+    document.getElementById('checklistStatus').textContent = 
+      `${checked}/${total} items checked - ${total - checked} remaining`;
+    document.getElementById('checklistStatus').style.color = 'var(--text-secondary)';
+  }
+}
+
+function resetChecklist() {
+  if (confirm('Reset all checklist items?')) {
+    state.checklist.checked = [];
+    renderChecklist();
+    updateChecklistProgress();
+    saveChecklistState();
+  }
+}
+
+function saveChecklistState() {
+  localStorage.setItem('tradingToolkitChecklist', JSON.stringify(state.checklist.checked));
+}
+
+function loadChecklistState() {
+  const saved = localStorage.getItem('tradingToolkitChecklist');
+  if (saved) {
+    try {
+      state.checklist.checked = JSON.parse(saved);
+    } catch (e) {
+      console.error('Error loading checklist:', e);
+    }
+  }
+}
+
+// ==================== DRAWDOWN CALCULATOR ====================
+function calcDrawdown() {
+  const peak = parseFloat(document.getElementById('peakBalance').value) || 0;
+  const current = parseFloat(document.getElementById('currentBalance').value) || 0;
+  
+  const drawdown = peak - current;
+  const percent = peak > 0 ? (drawdown / peak) * 100 : 0;
+  
+  document.getElementById('drawdownPercent').textContent = percent.toFixed(2) + '%';
+  document.getElementById('drawdownAmount').textContent = '$' + drawdown.toFixed(2) + ' down from peak';
+  
+  const alert = document.getElementById('drawdownAlert');
+  
+  if (percent >= 20) {
+    alert.innerHTML = `
+      <div class="warning-box">
+        <h3 class="warning-title">🚨 CRITICAL: 20% DRAWDOWN</h3>
+        <p class="warning-text">STOP TRADING IMMEDIATELY. Take 1-2 weeks off. Complete system audit required. Do NOT trade until issues are identified and fixed.</p>
+      </div>
+    `;
+    document.getElementById('drawdownPercent').style.color = 'var(--accent-red)';
+  } else if (percent >= 15) {
+    alert.innerHTML = `
+      <div class="warning-box">
+        <h3 class="warning-title">❌ SEVERE: 15% DRAWDOWN</h3>
+        <p class="warning-text">Stop trading for 48 hours minimum. Mandatory review of last 20 trades. Fix what's broken before resuming.</p>
+      </div>
+    `;
+    document.getElementById('drawdownPercent').style.color = 'var(--accent-red)';
+  } else if (percent >= 10) {
+    alert.innerHTML = `
+      <div class="warning-box">
+        <h3 class="warning-title">🛑 WARNING: 10% DRAWDOWN</h3>
+        <p class="warning-text">Reduce position size by 50%. Only take A+ setups. No new strategies until recovery.</p>
+      </div>
+    `;
+    document.getElementById('drawdownPercent').style.color = 'var(--accent-yellow)';
+  } else if (percent >= 5) {
+    alert.innerHTML = `
+      <div class="info-box">
+        <h3 class="info-title">⚠️ CAUTION: 5% DRAWDOWN</h3>
+        <p>Review last 10 trades. Identify mistakes. Reduce position size by 25%.</p>
+      </div>
+    `;
+    document.getElementById('drawdownPercent').style.color = 'var(--accent-yellow)';
+  } else {
+    alert.innerHTML = `
+      <div class="info-box">
+        <h3 class="info-title">✓ HEALTHY: <5% DRAWDOWN</h3>
+        <p>Account in good shape. Maintain discipline and risk management.</p>
+      </div>
+    `;
+    document.getElementById('drawdownPercent').style.color = 'var(--accent-green)';
+  }
+}
+
+// ==================== CALCULATOR FUNCTIONS ====================
+function calcPosition() {
+  const balance = parseFloat(document.getElementById('calcBalance').value) || 0;
+  const risk = parseFloat(document.getElementById('calcRisk').value) || 0;
+  const entry = parseFloat(document.getElementById('calcEntry').value) || 0;
+  const stop = parseFloat(document.getElementById('calcStop').value) || 0;
+  
+  if (entry === 0 || stop === 0 || entry === stop) {
+    document.getElementById('positionSize').textContent = '$0';
+    document.getElementById('positionUnits').textContent = 'Enter valid prices';
+    return;
+  }
+  
+  const riskAmount = balance * (risk / 100);
+  const priceRisk = Math.abs(entry - stop);
+  const positionSize = riskAmount / priceRisk;
+  const positionValue = positionSize * entry;
+  
+  document.getElementById('positionSize').textContent = '$' + positionValue.toFixed(2);
+  document.getElementById('positionUnits').textContent = positionSize.toFixed(4) + ' units @ $' + entry;
+}
+
+function calcRR() {
+  const entry = parseFloat(document.getElementById('rrEntry').value) || 0;
+  const stop = parseFloat(document.getElementById('rrStop').value) || 0;
+  const target = parseFloat(document.getElementById('rrTarget').value) || 0;
+  
+  if (entry === 0 || stop === 0 || target === 0) {
+    document.getElementById('rrRatio').textContent = '0:0';
+    document.getElementById('rrAdvice').textContent = 'Enter all values';
+    return;
+  }
+  
+  const risk = Math.abs(entry - stop);
+  const reward = Math.abs(target - entry);
+  const ratio = reward / risk;
+  
+  document.getElementById('rrRatio').textContent = '1:' + ratio.toFixed(2);
+  
+  if (ratio >= 3) {
+    document.getElementById('rrAdvice').textContent = '✓ Excellent R:R - High quality setup';
+    document.getElementById('rrAdvice').style.color = 'var(--accent-green)';
+  } else if (ratio >= 2) {
+    document.getElementById('rrAdvice').textContent = '✓ Good R:R - Acceptable trade';
+    document.getElementById('rrAdvice').style.color = 'var(--accent-green)';
+  } else if (ratio >= 1.5) {
+    document.getElementById('rrAdvice').textContent = '⚠️ Minimum R:R - Be selective';
+    document.getElementById('rrAdvice').style.color = 'var(--accent-yellow)';
+  } else {
+    document.getElementById('rrAdvice').textContent = '❌ Poor R:R - Skip this trade';
+    document.getElementById('rrAdvice').style.color = 'var(--accent-red)';
+  }
+}
+
+function calcExpectancy() {
+  const winRate = parseFloat(document.getElementById('expWinRate').value) || 0;
+  const avgWin = parseFloat(document.getElementById('expAvgWin').value) || 0;
+  const avgLoss = parseFloat(document.getElementById('expAvgLoss').value) || 0;
+  
+  const lossRate = 100 - winRate;
+  const expectancy = ((winRate / 100) * avgWin) - ((lossRate / 100) * avgLoss);
+  
+  document.getElementById('expectancy').textContent = '$' + expectancy.toFixed(2);
+  
+  if (expectancy > 50) {
+    document.getElementById('expectancyAdvice').textContent = '✓ Strong edge - Scale up position sizes';
+    document.getElementById('expectancyAdvice').style.color = 'var(--accent-green)';
+  } else if (expectancy > 0) {
+    document.getElementById('expectancyAdvice').textContent = '✓ Positive edge - Keep trading this system';
+    document.getElementById('expectancyAdvice').style.color = 'var(--accent-green)';
+  } else if (expectancy === 0) {
+    document.getElementById('expectancyAdvice').textContent = '⚠️ Break-even - Improve or find new edge';
+    document.getElementById('expectancyAdvice').style.color = 'var(--accent-yellow)';
+  } else {
+    document.getElementById('expectancyAdvice').textContent = '❌ Negative edge - STOP TRADING THIS';
+    document.getElementById('expectancyAdvice').style.color = 'var(--accent-red)';
+  }
+}
+
+// ==================== JOURNAL FUNCTIONS ====================
+function saveJournalEntry() {
+  const entry = {
+    date: document.getElementById('journalDate').value,
+    pair: document.getElementById('journalPair').value,
+    direction: document.getElementById('journalDirection').value,
+    entry: parseFloat(document.getElementById('journalEntry').value),
+    exit: parseFloat(document.getElementById('journalExit').value),
+    size: parseFloat(document.getElementById('journalSize').value),
+    strategy: document.getElementById('journalStrategy').value,
+    quality: document.getElementById('journalQuality').value,
+    notes: document.getElementById('journalNotes').value
+  };
+  
+  // Calculate P/L
+  const priceDiff = entry.direction === 'Long' ? 
+    (entry.exit - entry.entry) : (entry.entry - entry.exit);
+  const pl = (priceDiff / entry.entry) * entry.size;
+  const plPercent = (priceDiff / entry.entry) * 100;
+  
+  document.getElementById('journalPL').textContent = '$' + pl.toFixed(2);
+  document.getElementById('journalPL').style.color = pl >= 0 ? 'var(--accent-green)' : 'var(--accent-red)';
+  document.getElementById('journalPLPercent').textContent = plPercent.toFixed(2) + '% return';
+  
+  // Save to localStorage
+  const saved = JSON.parse(localStorage.getItem('tradingJournal') || '[]');
+  saved.push({ ...entry, pl, plPercent });
+  localStorage.setItem('tradingJournal', JSON.stringify(saved));
+  
+  alert('✓ Trade logged successfully! Total trades: ' + saved.length);
+}
+
+// ==================== INITIALIZATION ====================
+document.addEventListener('DOMContentLoaded', () => {
+  console.log('🚀 Professional Trading Toolkit initialized');
+  loadChecklistState();
+  
+  // Set current date/time for journal
+  const now = new Date();
+  now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+  document.getElementById('journalDate').value = now.toISOString().slice(0, 16);
+  
+  // Initialize first tab
+  switchTab(0);
+});
+
+// Stop auto-refresh when page hidden
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    stopDashboardAuto();
+  } else if (state.dashboard.auto && state.currentTab === 0) {
+    startDashboardAuto();
+  }
+});
+</script>
+</body>
+</html>
